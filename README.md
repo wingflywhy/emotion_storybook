@@ -1,52 +1,73 @@
-# 情绪绘本共育平台
+# React + TypeScript + Vite
 
-## 项目简介
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-情绪绘本共育平台是一个面向青少年和家长的互动应用，旨在通过情绪表达、绘本生成和互动引导，帮助青少年管理情绪，同时促进家长与孩子之间的有效沟通和情感连接。
+Currently, two official plugins are available:
 
-![情绪绘本共育平台](https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/628e91db51684192b9960176c6422974~tplv-a9rns2rl98-image.image?rcl=20251120014304A08670D214328C590A04&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1766166241&x-signature=P5u0KLWMBaMxGDoSr4PDbR8vbc8%3D)
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## 核心功能
+## React Compiler
 
-1. **情绪采集**：支持青少年通过图标、文字输入情绪，家长可输入对孩子情绪的观察
-2. **绘本生成**：根据情绪输入生成双视角融合绘本，包含情绪管理知识
-3. **互动引导**：设置决策型互动节点，生成亲子对话剧本，提供情绪共育打卡功能
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## 技术实现
+## Expanding the ESLint configuration
 
-- **前端**：HTML5 + CSS3 + JavaScript
-- **UI框架**：Tailwind CSS v3
-- **图标库**：Font Awesome
-- **后端API**：Coze工作流
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-## 使用说明
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-1. 打开 `index.html` 文件启动应用
-2. 选择用户类型（青少年/家长）
-3. 选择情绪图标或输入情绪描述
-4. 选择相关情绪标签（可选）
-5. 点击"生成情绪绘本"按钮
-6. 等待绘本生成完成后，点击"开始阅读"
-7. 阅读绘本并参与互动问答
-8. 查看情绪分析结果和亲子互动建议
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
-## 页面结构
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
 
-- **首页**：欢迎页面，选择用户类型
-- **情绪输入页**：选择情绪图标、输入情绪描述、选择情绪标签
-- **生成进度页**：显示绘本生成进度
-- **绘本展示页**：展示生成的绘本内容，支持翻页和互动
-- **结果反馈页**：显示情绪分析结果和亲子互动建议
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-## 特色设计
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
 
-- **黑板/绿板风格**：采用黑板/绿板背景，搭配粉笔质感的文字和图标
-- **手绘风格**：使用手绘风格的插图和界面元素
-- **互动体验**：模拟真实绘本的翻页效果，提供决策型互动节点
-- **响应式设计**：适配不同设备屏幕尺寸
-
-## 注意事项
-
-- 本应用需要联网才能调用后端API生成绘本
-- 确保浏览器支持现代Web标准
-- 如需本地测试，可修改API调用函数，使用模拟数据
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```

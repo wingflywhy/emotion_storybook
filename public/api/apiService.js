@@ -1,0 +1,238 @@
+// API基础URL
+const API_BASE_URL = 'https://api.coze.cn/v1';
+
+// 获取API密钥
+const getApiKey = () => {
+  return localStorage.getItem('teen_magic_key') || 'cztei_qgITWeHalOl38ijYAtrpiTvAmbhEUxizqarLFusNrBVLQ37d9jfw4pMHcYWoYEkHZ';
+};
+
+// 流式响应解析函数
+const parseStreamResponse = (rawData) => {
+  try {
+    // 按 "id: " 分割事件（区分 PING 和 Message）
+    const events = rawData.split(/(?=id: )/).filter(item => item.trim());
+    
+    // 过滤出 Message 事件（有效数据在这）
+    const messageEvent = events.find(event => event.includes('event: Message'));
+    if (!messageEvent) {
+      console.error("未找到 Message 事件，无有效数据");
+      return null;
+    }
+    
+    // 提取 Message 事件中的 data 字段内容
+    const dataMatch = messageEvent.match(/data: ({.*?})(?=
+
+|$)/s);
+    if (!dataMatch) {
+      console.error("未找到 data 字段");
+      return null;
+    }
+    
+    // 解析多层 JSON（data → content）
+    const dataObj = JSON.parse(dataMatch[1]); // 第一层：data 对应的 JSON
+    const contentObj = JSON.parse(dataObj.content); // 第二层：content 对应的 JSON
+    
+    return contentObj;
+  } catch (error) {
+    console.error('流式响应解析错误:', error);
+    return null;
+  }
+};
+
+// 情绪分析接口
+async function analyzeEmotion(params) {
+  try {
+    const response = await fetch(API_BASE_URL + '/workflow/stream_run', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + getApiKey(),
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        workflow_id: '7574387091788578867',
+        parameters: {
+          emotion_content: params.emotionContent,
+          emotion_input_type: params.inputType,
+          emotion_tag: params.tags,
+          user_id: params.userId,
+          user_type: params.userType
+        }
+      })
+    });
+    
+    console.log('情绪分析接口响应:', response);
+    
+    if (response.ok) {
+      console.log('情绪分析接口调用成功，状态码:', response.status);
+      return {
+        success: true,
+        data: params.userId
+      };
+    } else {
+      console.error('情绪分析接口调用失败，状态码:', response.status);
+      return {
+        success: false,
+        error: '情绪分析接口调用失败，状态码: ' + response.status,
+        status: response.status
+      };
+    }
+  } catch (error) {
+    console.error('情绪分析失败:', error);
+    return {
+        success: false,
+        error: (error && error.message) || '情绪分析失败'
+      };
+  }
+}
+
+// 角色生成接口
+async function generateCharacters(params) {
+  try {
+    const response = await fetch(API_BASE_URL + '/workflow/stream_run', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + getApiKey(),
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        workflow_id: '7574474472167522347',
+        parameters: {
+          task_id: params.emotionId
+        }
+      })
+    });
+    
+    console.log('角色生成接口响应:', response);
+    
+    if (response.ok) {
+      console.log('角色生成接口调用成功，状态码:', response.status);
+      return {
+        success: true
+      };
+    } else {
+      console.error('角色生成接口调用失败，状态码:', response.status);
+      return {
+        success: false,
+        error: '角色生成接口调用失败，状态码: ' + response.status,
+        status: response.status
+      };
+    }
+  } catch (error) {
+    console.error('角色生成失败:', error);
+    return {
+        success: false,
+        error: (error && error.message) || '角色生成失败'
+      };
+  }
+}
+
+// 绘本生成接口
+async function generateStorybook(params) {
+  try {
+    const response = await fetch(API_BASE_URL + '/workflow/stream_run', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + getApiKey(),
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        workflow_id: '7574405562458423302',
+        parameters: {
+          task_id: params.emotionId
+        }
+      })
+    });
+    
+    console.log('绘本生成接口响应:', response);
+    
+    const rawData = await response.text();
+    console.log('绘本生成接口返回文本:', rawData);
+    
+    // 解析流式响应
+    const parsedData = parseStreamResponse(rawData);
+    
+    if (!parsedData) {
+      return {
+        success: false,
+        error: '无法解析绘本数据'
+      };
+    }
+    
+    // 提取绘本页面和其他数据
+    return {
+      success: true,
+      data: {
+        pages: parsedData.storyboard_list || [],
+        otherData: parsedData.other_list || null
+      }
+    };
+  } catch (error) {
+    console.error('绘本生成失败:', error);
+    return {
+        success: false,
+        error: (error && error.message) || '绘本生成失败'
+      };
+  }
+}
+
+// 获取绘本列表接口
+async function getStoryList() {
+  try {
+    const response = await fetch(API_BASE_URL + '/workflow/stream_run', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + getApiKey(),
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        workflow_id: '7574848546776760358',
+        parameters: {}
+      })
+    });
+    
+    if (!response.ok) {
+      throw new Error('HTTP error! status: ' + response.status);
+    }
+    
+    const rawData = await response.text();
+    console.log('绘本列表接口原始响应文本:', rawData);
+    
+    // 解析流式响应
+    const parsedData = parseStreamResponse(rawData);
+    
+    if (!parsedData) {
+      return {
+        success: false,
+        error: '无法解析绘本列表数据'
+      };
+    }
+    
+    // 提取绘本列表数据
+    return {
+      success: true,
+      data: {
+        stories: parsedData.storyboard_list || [],
+        hasMore: false,
+        total: (parsedData.storyboard_list || []).length
+      }
+    };
+  } catch (error) {
+    console.error('获取绘本列表失败:', error);
+    return {
+        success: false,
+        error: (error && error.message) || '获取绘本列表失败'
+      };
+  }
+}
+
+// 导出API服务对象
+const apiService = {
+  analyzeEmotion,
+  generateCharacters,
+  generateStorybook,
+  getStoryList
+};
+
+// 全局变量暴露
+window.apiService = apiService;
+console.log('API服务已加载完成');

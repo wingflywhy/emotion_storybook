@@ -8,7 +8,9 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Font Awesome -->
   <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
-  <!-- 统一的 Tailwind 配置 -->
+  <!-- API服务层 -->
+  <script src="/api/apiService.js" defer></script>
+  <!-- Tailwind 配置 -->
   <script>
     tailwind.config = {
       theme: {
@@ -36,6 +38,7 @@
     }
   </script>
   <style type="text/tailwindcss">
+    @tailwind utilities;
     @layer utilities {
       .chalk-text {
         text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
@@ -130,274 +133,7 @@
   </style>
 </head>
 <body class="bg-blackboard-texture min-h-screen text-chalk-white font-handwritten">
-  <!-- 顶部导航 -->
-  <nav class="bg-blackboard bg-opacity-90 p-4 shadow-lg">
-    <div class="container mx-auto flex justify-between items-center">
-      <div class="flex items-center">
-        <i class="fa fa-book text-chalk-yellow text-3xl mr-3"></i>
-        <h1 class="text-2xl md:text-3xl font-bold text-chalk-yellow chalk-dust">情绪成长树绘本馆</h1>
-      </div>
-      <div class="hidden md:flex space-x-6">
-        <button id="home-btn" class="text-chalk-white hover:text-chalk-yellow transition-colors">首页</button>
-        <button id="about-btn" class="text-chalk-white hover:text-chalk-yellow transition-colors">关于平台</button>
-        <a href="https://hfjhqar9aa.feishu.cn/docx/IKyydZphco5Il2xatNvcjQsTnAd" target="_blank" id="help-btn" class="text-chalk-white hover:text-chalk-yellow transition-colors">使用帮助</a>
-        <button id="magic-key-btn" class="text-chalk-purple hover:text-chalk-yellow transition-colors">
-          <i class="fa fa-key mr-1"></i>魔法钥匙
-        </button>
-      </div>
-      <button id="mobile-menu-btn" class="md:hidden text-chalk-white text-2xl">
-        <i class="fa fa-bars"></i>
-      </button>
-    </div>
-    <!-- 移动端菜单 -->
-    <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
-      <button class="block w-full text-left px-4 py-2 text-chalk-white hover:bg-greenboard hover:text-chalk-yellow">首页</button>
-      <button class="block w-full text-left px-4 py-2 text-chalk-white hover:bg-greenboard hover:text-chalk-yellow">关于平台</button>
-      <button class="block w-full text-left px-4 py-2 text-chalk-white hover:bg-greenboard hover:text-chalk-yellow">使用帮助</button>
-    </div>
-  </nav>
-
-  <!-- 主内容区 -->
-  <main class="container mx-auto p-4 md:p-8">
-    <!-- 欢迎页面 -->
-    <section id="welcome-section" class="mb-12">
-      <div class="bg-blackboard bg-opacity-80 rounded-lg p-6 md:p-8 shadow-xl">
-        <div class="flex flex-col md:flex-row items-center">
-          <div class="md:w-1/2 mb-6 md:mb-0">
-            <h2 class="text-3xl md:text-4xl font-bold text-chalk-yellow mb-4 chalk-dust">欢迎来到情绪成长树绘本馆！</h2>
-            <p class="text-lg mb-6">这是一个帮助青少年表达情绪、家长理解孩子的互动平台。通过AI技术，我们将您的情绪故事转化为温暖的绘本，促进亲子沟通与情感连接。</p>
-            <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
-              <button id="teen-start-btn" class="bg-greenboard hover:bg-opacity-80 text-white font-bold py-3 px-6 rounded-lg chalk-button">
-                <i class="fa fa-child mr-2"></i>我是青少年
-              </button>
-              <button id="parent-start-btn" class="bg-chalk-blue hover:bg-opacity-80 text-white font-bold py-3 px-6 rounded-lg chalk-button">
-                <i class="fa fa-user mr-2"></i>我是家长
-              </button>
-            </div>
-          </div>
-          <div class="md:w-1/2 flex justify-center">
-            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/2136ac7371e9421ca5f7c86f04cf5b95~tplv-a9rns2rl98-image.image?rcl=20251120014304A08670D214328C590A04&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1766166240&x-signature=aTjIPh9gmshuFs%2BL3pi1Ft3mcI8%3D" 
-                 alt="亲子共读" 
-                 class="rounded-lg shadow-2xl max-w-full h-auto max-h-80">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 情绪输入页面 -->
-    <section id="emotion-input-section" class="hidden">
-      <div class="bg-blackboard bg-opacity-80 rounded-lg p-6 md:p-8 shadow-xl">
-        <h2 class="text-3xl font-bold text-chalk-yellow mb-6 chalk-dust text-center">表达你的情绪</h2>
-        
-        <!-- 用户类型选择 -->
-        <div class="mb-8 text-center">
-          <p class="text-lg mb-4">你是：</p>
-          <div class="inline-flex rounded-md shadow-sm" role="group">
-            <button id="user-type-teen" class="px-6 py-2 text-lg font-medium bg-greenboard text-white rounded-l-lg hover:bg-opacity-80 focus:z-10 focus:ring-2 focus:ring-greenboard">
-              青少年
-            </button>
-            <button id="user-type-parent" class="px-6 py-2 text-lg font-medium bg-chalk-blue text-white rounded-r-lg hover:bg-opacity-80 focus:z-10 focus:ring-2 focus:ring-chalk-blue">
-              家长
-            </button>
-          </div>
-        </div>
-        
-        <!-- 情绪图标选择 -->
-        <div class="mb-8">
-          <h3 class="text-xl mb-4 text-center">选择一个最符合你现在心情的表情：</h3>
-          <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4">
-            <div class="emotion-icon flex flex-col items-center p-3 rounded-lg hover:bg-white hover:bg-opacity-10">
-              <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/2275550493214900225~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1779126225&x-signature=ec8hY95odq1GrDln4wViSPSBkOg%3D" alt="开心" class="w-16 h-16 mb-2">
-              <span>开心</span>
-            </div>
-            <div class="emotion-icon flex flex-col items-center p-3 rounded-lg hover:bg-white hover:bg-opacity-10">
-              <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/908062215068581976~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1779126225&x-signature=YDrqhyiWq%2Bp5DrPVMln%2FBTCw%2BQA%3D" alt="生气" class="w-16 h-16 mb-2">
-              <span>生气</span>
-            </div>
-            <div class="emotion-icon flex flex-col items-center p-3 rounded-lg hover:bg-white hover:bg-opacity-10">
-              <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/900397407846531125~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1779126225&x-signature=HqbTqhVYU1zF%2BBLjZ%2Bjwx3za3%2Fc%3D" alt="难过" class="w-16 h-16 mb-2">
-              <span>难过</span>
-            </div>
-            <div class="emotion-icon flex flex-col items-center p-3 rounded-lg hover:bg-white hover:bg-opacity-10">
-              <img src="https://p11-doubao-search-sign.byteimg.com/labis/12d4a4bdd92e97f0661f090bd708ac87~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1779126225&x-signature=ncPEwmEHh87PzemkSdADuphNMKs%3D" alt="焦虑" class="w-16 h-16 mb-2">
-              <span>焦虑</span>
-            </div>
-            <div class="emotion-icon flex flex-col items-center p-3 rounded-lg hover:bg-white hover:bg-opacity-10">
-              <img src="https://p26-doubao-search-sign.byteimg.com/labis/bbf9d51cd81f1327084ca54c185d22d5~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1779126225&x-signature=KXcyqb6Uf3fZn4%2FPORmnmi1m4v8%3D" alt="困惑" class="w-16 h-16 mb-2">
-              <span>困惑</span>
-            </div>
-            <div class="emotion-icon flex flex-col items-center p-3 rounded-lg hover:bg-white hover:bg-opacity-10">
-              <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/2082330471633256469~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1779126225&x-signature=R0UEBr6QSwdKcv26KlRBElQ1MkY%3D" alt="其他" class="w-16 h-16 mb-2">
-              <span>其他</span>
-            </div>
-          </div>
-        </div>
-        
-        <!-- 情绪描述 -->
-        <div class="mb-8">
-          <h3 class="text-xl mb-4">用文字描述你的情绪需要 <span class="text-red-500">*</span>：</h3>
-          <textarea id="emotion-text" class="w-full p-4 bg-white bg-opacity-10 border border-white border-opacity-30 rounded-lg focus:outline-none focus:ring-2 focus:ring-chalk-yellow text-lg" rows="4" placeholder="例如：今天把杯子打了，妈妈生气了..." required></textarea>
-        </div>
-        
-        <!-- 情绪标签 -->
-        <div class="mb-8">
-          <h3 class="text-xl mb-4">选择相关的情绪标签（可多选）：</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="tag px-3 py-1 rounded-full bg-white bg-opacity-10 cursor-pointer hover:bg-opacity-20">学业压力</span>
-            <span class="tag px-3 py-1 rounded-full bg-white bg-opacity-10 cursor-pointer hover:bg-opacity-20">同伴冲突</span>
-            <span class="tag px-3 py-1 rounded-full bg-white bg-opacity-10 cursor-pointer hover:bg-opacity-20">家庭期待</span>
-            <span class="tag px-3 py-1 rounded-full bg-white bg-opacity-10 cursor-pointer hover:bg-opacity-20">自我怀疑</span>
-            <span class="tag px-3 py-1 rounded-full bg-white bg-opacity-10 cursor-pointer hover:bg-opacity-20">社交焦虑</span>
-            <span class="tag px-3 py-1 rounded-full bg-white bg-opacity-10 cursor-pointer hover:bg-opacity-20">亲子沟通</span>
-            <span class="tag px-3 py-1 rounded-full bg-white bg-opacity-10 cursor-pointer hover:bg-opacity-20">情绪管理</span>
-            <span class="tag px-3 py-1 rounded-full bg-white bg-opacity-10 cursor-pointer hover:bg-opacity-20">成长困惑</span>
-            <span class="tag px-3 py-1 rounded-full bg-white bg-opacity-10 cursor-pointer hover:bg-opacity-20">叛逆心理</span>
-            <span class="tag px-3 py-1 rounded-full bg-white bg-opacity-10 cursor-pointer hover:bg-opacity-20">完美主义压力</span>
-            <span class="tag px-3 py-1 rounded-full bg-white bg-opacity-10 cursor-pointer hover:bg-opacity-20">归属感缺失</span>
-            <span class="tag px-3 py-1 rounded-full bg-white bg-opacity-10 cursor-pointer hover:bg-opacity-20">学业迷茫</span>
-            <span class="tag px-3 py-1 rounded-full bg-white bg-opacity-10 cursor-pointer hover:bg-opacity-20">自我约束困难</span>
-            <span class="tag px-3 py-1 rounded-full bg-white bg-opacity-10 cursor-pointer hover:bg-opacity-20">青春期敏感</span>
-            <span class="tag px-3 py-1 rounded-full bg-white bg-opacity-10 cursor-pointer hover:bg-opacity-20">外貌焦虑</span>
-            <span class="tag px-3 py-1 rounded-full bg-white bg-opacity-10 cursor-pointer hover:bg-opacity-20">目标模糊</span>
-          </div>
-        </div>
-        
-        <div class="text-center">
-          <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-            <button id="generate-btn" class="bg-chalk-yellow hover:bg-opacity-80 text-blackboard font-bold py-3 px-8 rounded-lg chalk-button text-lg">
-              <i class="fa fa-magic mr-2"></i>生成情绪绘本
-            </button>
-            <button id="view-stories-btn" class="bg-chalk-blue hover:bg-opacity-80 text-white font-bold py-3 px-8 rounded-lg chalk-button text-lg">
-              <i class="fa fa-book mr-2"></i>查看我的绘本
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 生成进度页面 -->
-    <section id="generating-section" class="hidden">
-      <div class="bg-blackboard bg-opacity-80 rounded-lg p-6 md:p-8 shadow-xl text-center">
-        <h2 class="text-3xl font-bold text-chalk-yellow mb-8 chalk-dust">正在创作你的专属绘本...</h2>
-        
-        <div class="flex flex-col items-center mb-8">
-          <div class="w-full max-w-md mb-4">
-            <div class="progress-bar"></div>
-          </div>
-          <p id="generation-status" class="text-lg">正在分析你的情绪...</p>
-          <p class="text-chalk-blue mt-4">预计需要1-2分钟，请耐心等待一下~</p>
-        </div>
-        
-        <div class="flex justify-center">
-          <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/b67c5fac73724ba1b9f3b874742d26d7~tplv-a9rns2rl98-image.image?rcl=20251120014304A08670D214328C590A04&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1766166241&x-signature=BUuFRVcufhje2IZhQEFCHRJ94xo%3D" 
-               alt="情绪管理" 
-               class="rounded-lg shadow-2xl max-w-full h-auto max-h-60">
-        </div>
-      </div>
-    </section>
-
-    <!-- 绘本列表页面 -->
-    <section id="stories-list-section" class="hidden">
-      <div class="bg-blackboard bg-opacity-80 rounded-lg p-6 md:p-8 shadow-xl">
-        <div class="flex justify-between items-center mb-8">
-          <h2 class="text-3xl font-bold text-chalk-yellow chalk-dust">我的绘本书架</h2>
-
-        </div>
-        
-        <div id="stories-list" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
-          <!-- 绘本列表将在这里动态生成 -->
-        </div>
-        
-        <div id="stories-loading" class="text-center py-12">
-          <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-chalk-yellow mx-auto mb-4"></div>
-          <p class="text-lg">正在加载绘本列表...</p>
-        </div>
-        
-        <div id="stories-empty" class="text-center py-12 hidden">
-          <i class="fa fa-book text-4xl text-white text-opacity-50 mb-4"></i>
-          <p class="text-lg">暂无绘本，快去创建你的第一个情绪绘本吧！</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 绘本展示页面 -->
-    <section id="storybook-section" class="hidden">
-      <div class="bg-blackboard bg-opacity-80 rounded-lg p-6 md:p-8 shadow-xl">
-        <h2 class="text-3xl font-bold text-chalk-yellow mb-6 chalk-dust text-center">你的专属情绪绘本</h2>
-        
-        <!-- 绘本内容 -->
-        <div id="storybook-container" class="mb-8">
-          <!-- 绘本封面 -->
-          <div class="storybook-page flex flex-col items-center justify-center bg-white bg-opacity-5 rounded-lg p-6 mb-8">
-            <div class="w-full max-w-md mb-6">
-              <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/628e91db51684192b9960176c6422974~tplv-a9rns2rl98-image.image?rcl=20251120014304A08670D214328C590A04&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1766166241&x-signature=P5u0KLWMBaMxGDoSr4PDbR8vbc8%3D" 
-                   alt="绘本封面" 
-                   class="w-full h-auto rounded-lg shadow-lg">
-            </div>
-            <h3 id="storybook-title" class="text-2xl font-bold mb-2">情绪的魔法旅程</h3>
-            <p id="storybook-subtitle" class="text-lg mb-6">一个关于理解与成长的故事</p>
-            <button id="start-reading-btn" class="bg-greenboard hover:bg-opacity-80 text-white font-bold py-2 px-6 rounded-lg chalk-button">
-              开始阅读
-            </button>
-          </div>
-          
-          <!-- 绘本内页（初始隐藏） -->
-          <div id="storybook-pages" class="hidden">
-            <!-- 页面1 -->
-            <div class="storybook-page flex flex-col md:flex-row items-center bg-white bg-opacity-5 rounded-lg p-6 mb-8">
-              <div class="md:w-1/2 mb-6 md:mb-0 md:pr-6">
-                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/b67c5fac73724ba1b9f3b874742d26d7~tplv-a9rns2rl98-image.image?rcl=20251120014304A08670D214328C590A04&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1766166241&x-signature=BUuFRVcufhje2IZhQEFCHRJ94xo%3D" 
-                     alt="故事插图1" 
-                     class="w-full h-auto rounded-lg shadow-lg">
-              </div>
-              <div class="md:w-1/2 md:pl-6">
-                <h4 class="text-xl font-bold mb-4">小明的烦恼</h4>
-                <p class="text-lg mb-6">小明今天不小心打碎了妈妈最喜欢的杯子。当妈妈看到碎片时，脸上露出了生气的表情。小明感到非常难过和害怕，他不知道该怎么办才好。</p>
-                <div class="bg-white bg-opacity-10 rounded-lg p-4 mb-6">
-                  <h5 class="font-bold mb-2 text-chalk-yellow">情绪小贴士：</h5>
-                  <p>当我们犯了错误时，感到难过是很正常的。重要的是要学会如何面对和解决问题。</p>
-                </div>
-              </div>
-            </div>
-            
-            <!-- 页面2（互动页） -->
-            <div class="storybook-page flex flex-col md:flex-row items-center bg-white bg-opacity-5 rounded-lg p-6 mb-8">
-              <div class="md:w-1/2 mb-6 md:mb-0 md:pr-6">
-                <img src="https://s.coze.cn/t/gVcQ4NUS5aU/" 
-                     alt="故事插图2" 
-                     class="w-full h-auto rounded-lg shadow-lg">
-              </div>
-              <div class="md:w-1/2 md:pl-6">
-                <h4 class="text-xl font-bold mb-4">你会怎么做？</h4>
-                <p class="text-lg mb-6">小明站在破碎的杯子前，心里很纠结。如果你是小明，你会怎么做呢？</p>
-                <div class="space-y-3 mb-6">
-                  <button class="interaction-option w-full text-left p-3 rounded-lg bg-white bg-opacity-10 hover:bg-opacity-20 focus:bg-greenboard focus:text-white">
-                    A. 主动向妈妈道歉，承认错误
-                  </button>
-                  <button class="interaction-option w-full text-left p-3 rounded-lg bg-white bg-opacity-10 hover:bg-opacity-20 focus:bg-greenboard focus:text-white">
-                    B. 躲起来，希望妈妈不会发现是自己做的
-                  </button>
-                  <button class="interaction-option w-full text-left p-3 rounded-lg bg-white bg-opacity-10 hover:bg-opacity-20 focus:bg-greenboard focus:text-white">
-                    C. 试图自己清理碎片，然后再和妈妈说
-                  </button>
-                </div>
-              </div>
-            </div>
-            
-            <!-- 页面3（结果页） -->
-            <div class="storybook-page flex flex-col md:flex-row items-center bg-white bg-opacity-5 rounded-lg p-6 mb-8">
-              <div class="md:w-1/2 mb-6 md:mb-0 md:pr-6">
-                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/2136ac7371e9421ca5f7c86f04cf5b95~tplv-a9rns2rl98-image.image?rcl=20251120014304A08670D214328C590A04&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1766166240&x-signature=aTjIPh9gmshuFs%2BL3pi1Ft3mcI8%3D" 
-                     alt="故事插图3" 
-                     class="w-full h-auto rounded-lg shadow-lg">
-              </div>
-              <div class="md:w-1/2 md:pl-6">
-                <h4 class="text-xl font-bold mb-4">妈妈的理解</h4>
-                <p id="interaction-result" class="text-lg mb-6">小明鼓起勇气，向妈妈道歉："妈妈，对不起，我不小心打碎了您的杯子。我不是故意的。"妈妈蹲下来，轻轻抱住小明："谢谢你告诉我真相。虽然杯子碎了，但我更在意你的诚实。下次小心一点就好。"</p>
-                <div class="bg-white bg-opacity-10 rounded-lg p-4 mb-6">
-                  <h5 class="font-bold mb-2 text-chalk-yellow">情绪小贴士：</h5>
-                  <p>诚实和沟通是解决问题的最好方式。即使犯了错误，勇于承认也会让事情变得更好。</p>
-                </div>
+  <div id="root"></div>
               </div>
             </div>
           </div>
@@ -552,44 +288,58 @@
     const generationStatus = document.getElementById('generation-status');
     
     // 移动端菜单切换
+  if (mobileMenuBtn && mobileMenu) {
     mobileMenuBtn.addEventListener('click', () => {
       mobileMenu.classList.toggle('hidden');
     });
-    
-    // 用户类型选择
+  }
+  
+  // 用户类型选择
+  if (teenStartBtn) {
     teenStartBtn.addEventListener('click', () => {
       currentUserType = 'teen';
-      showSection(emotionInputSection);
-      userTypeTeen.classList.add('bg-greenboard');
-      userTypeTeen.classList.remove('bg-white', 'bg-opacity-10');
-      userTypeParent.classList.remove('bg-chalk-blue');
-      userTypeParent.classList.add('bg-white', 'bg-opacity-10');
+      if (emotionInputSection && userTypeTeen && userTypeParent) {
+        showSection(emotionInputSection);
+        userTypeTeen.classList.add('bg-greenboard');
+        userTypeTeen.classList.remove('bg-white', 'bg-opacity-10');
+        userTypeParent.classList.remove('bg-chalk-blue');
+        userTypeParent.classList.add('bg-white', 'bg-opacity-10');
+      }
     });
-    
+  }
+  
+  if (parentStartBtn) {
     parentStartBtn.addEventListener('click', () => {
       currentUserType = 'parent';
+      if (emotionInputSection && userTypeParent && userTypeTeen) {
+        showSection(emotionInputSection);
+        userTypeParent.classList.add('bg-chalk-blue');
+        userTypeParent.classList.remove('bg-white', 'bg-opacity-10');
+        userTypeTeen.classList.remove('bg-greenboard');
+        userTypeTeen.classList.add('bg-white', 'bg-opacity-10');
+      }
+    });
+  }
+    
+    if (userTypeTeen && userTypeParent && emotionInputSection) {
+    userTypeTeen.addEventListener('click', () => {
+      currentUserType = 'teen';
+      showSection(emotionInputSection);
+      userTypeTeen.classList.add('bg-greenboard');
+      userTypeTeen.classList.remove('bg-white', 'bg-opacity-10');
+      userTypeParent.classList.remove('bg-chalk-blue');
+      userTypeParent.classList.add('bg-white', 'bg-opacity-10');
+    });
+
+    userTypeParent.addEventListener('click', () => {
+      currentUserType = 'parent';
       showSection(emotionInputSection);
       userTypeParent.classList.add('bg-chalk-blue');
       userTypeParent.classList.remove('bg-white', 'bg-opacity-10');
       userTypeTeen.classList.remove('bg-greenboard');
       userTypeTeen.classList.add('bg-white', 'bg-opacity-10');
     });
-    
-    userTypeTeen.addEventListener('click', () => {
-      currentUserType = 'teen';
-      userTypeTeen.classList.add('bg-greenboard');
-      userTypeTeen.classList.remove('bg-white', 'bg-opacity-10');
-      userTypeParent.classList.remove('bg-chalk-blue');
-      userTypeParent.classList.add('bg-white', 'bg-opacity-10');
-    });
-    
-    userTypeParent.addEventListener('click', () => {
-      currentUserType = 'parent';
-      userTypeParent.classList.add('bg-chalk-blue');
-      userTypeParent.classList.remove('bg-white', 'bg-opacity-10');
-      userTypeTeen.classList.remove('bg-greenboard');
-      userTypeTeen.classList.add('bg-white', 'bg-opacity-10');
-    });
+  }
     
     // 情绪图标选择
     emotionIcons.forEach(icon => {
@@ -655,18 +405,27 @@
         });
         
         // 调用情绪分析接口
-        generationStatus.textContent = '正在分析你的情绪...';
-        emotionId = await analyzeEmotion(emotionContent, 'text', emotionTags, userId, userType);
-        
-        console.log('情绪分析接口返回的emotionId:', emotionId);
-        
-        // 调用角色生成接口
-        generationStatus.textContent = '正在创建故事角色...';
-        await generateCharacters(emotionId);
-        
-        // 调用绘本生成接口
-        generationStatus.textContent = '正在生成绘本内容...';
-        const storybookData = await generateStorybook(emotionId);
+      generationStatus.textContent = '正在分析你的情绪...';
+      const emotionResult = await window.apiService.analyzeEmotion({
+        emotionContent: emotionContent,
+        inputType: 'text',
+        tags: emotionTags,
+        userId: userId,
+        userType: userType
+      });
+      console.log('情绪分析完成，结果:', emotionResult);
+      emotionId = userId; // 保持与原逻辑一致
+      
+      // 调用角色生成接口
+      generationStatus.textContent = '正在创建故事角色...';
+      const charactersResult = await window.apiService.generateCharacters({ emotionId: emotionId });
+      console.log('角色生成完成，结果:', charactersResult);
+      
+      // 调用绘本生成接口
+      generationStatus.textContent = '正在生成绘本内容...';
+      const storybookResult = await window.apiService.generateStorybook({ emotionId: emotionId });
+      console.log('绘本生成完成，结果:', storybookResult);
+      const storybookData = storybookResult.data || { pages: [], otherData: null };
         
         // 更新绘本内容
         updateStorybookContent(storybookData);
@@ -682,7 +441,10 @@
     
     // 开始阅读
     startReadingBtn.addEventListener('click', () => {
-      document.querySelector('.storybook-page').classList.add('hidden');
+      const storybookPageEl = document.querySelector('.storybook-page');
+      if (storybookPageEl) {
+        storybookPageEl.classList.add('hidden');
+      }
       storybookPages.classList.remove('hidden');
       pageControls.classList.remove('hidden');
       storybookActions.classList.remove('hidden');
@@ -762,7 +524,10 @@
 
     
     function resetForm() {
-      document.getElementById('emotion-text').value = '';
+      const emotionTextEl = document.getElementById('emotion-text');
+      if (emotionTextEl) {
+        emotionTextEl.value = '';
+      }
       emotionIcons.forEach(icon => icon.classList.remove('selected'));
       tags.forEach(tag => {
         tag.classList.remove('bg-white', 'bg-opacity-20');
@@ -772,7 +537,10 @@
       currentPage = 0;
       
       // 重置绘本页面
-      document.querySelector('.storybook-page').classList.remove('hidden');
+      const storybookPageEl = document.querySelector('.storybook-page');
+      if (storybookPageEl) {
+        storybookPageEl.classList.remove('hidden');
+      }
       storybookPages.classList.add('hidden');
 
       storybookActions.classList.add('hidden');
@@ -815,23 +583,24 @@
           
           // 更新绘本封面
           const coverPage = document.querySelector('.storybook-page');
-          const coverImage = coverPage.querySelector('img');
-          const coverTitle = document.getElementById('storybook-title');
+          if (coverPage) {
+            const coverImage = coverPage.querySelector('img');
+            const coverTitle = document.getElementById('storybook-title');
           
-          if (coverImage && data.otherData && data.otherData.coverImage) {
+            if (coverImage && data.otherData && data.otherData.coverImage) {
               coverImage.src = data.otherData.coverImage;
               coverImage.alt = '绘本封面';
-          } else if (coverImage && data.pages[0]) {
+            } else if (coverImage && data.pages[0]) {
               coverImage.src = data.pages[0].image;
               coverImage.alt = '绘本封面';
-          }
+            }
           
-          if (coverTitle && data.pages[0] && data.pages[0].text) {
+            if (coverTitle && data.pages[0] && data.pages[0].text) {
               // 从第一页文本中提取标题（取前20个字符）
               coverTitle.textContent = data.pages[0].text.substring(0, 20) + '...';
-          }
-          
-          // 更新绘本内页
+            }
+            
+            // 更新绘本内页
           const storybookPagesContainer = document.getElementById('storybook-pages');
           
           // 先保存互动页和结果页
@@ -952,170 +721,10 @@
     }
     
     // API 调用函数
-    async function analyzeEmotion(emotionContent, inputType, tags, userId, userType) {
-      try {
-        const response = await fetch('https://api.coze.cn/v1/workflow/stream_run', {
-          method: 'POST',
-          headers: {
-            'Authorization': 'Bearer ' + (localStorage.getItem('teen_magic_key') || 'cztei_qgITWeHalOl38ijYAtrpiTvAmbhEUxizqarLFusNrBVLQ37d9jfw4pMHcYWoYEkHZ'),
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            workflow_id: '7574387091788578867',
-            parameters: {
-              emotion_content: emotionContent,
-              emotion_input_type: inputType,
-              emotion_tag: tags,
-              user_id: userId,
-              user_type: userType
-            }
-          })
-        });
-        
-        // 打印完整的响应
-        console.log('情绪分析接口响应:', response);
-        
-        // 只需要确认status是200就可以正常往下走
-        if (response.ok) {
-            console.log('情绪分析接口调用成功，状态码:', response.status);
-            return userId; // 返回userId，保持与其他接口一致
-        } else {
-            console.error('情绪分析接口调用失败，状态码:', response.status);
-            throw new Error(`情绪分析接口调用失败，状态码: ${response.status}`);
-        }
-      } catch (error) {
-        console.error('情绪分析失败:', error);
-        throw error;
-      }
-    }
-        async function generateCharacters(emotionId) {
-      try {
-        const response = await fetch('https://api.coze.cn/v1/workflow/stream_run', {
-          method: 'POST',
-          headers: {
-            'Authorization': 'Bearer ' + (localStorage.getItem('teen_magic_key') || 'cztei_qgITWeHalOl38ijYAtrpiTvAmbhEUxizqarLFusNrBVLQ37d9jfw4pMHcYWoYEkHZ'),
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            workflow_id: '7574474472167522347',
-            parameters: {
-              task_id: emotionId
-            }
-          })
-        });
-        
-        // 打印完整的响应
-        console.log('角色生成接口响应:', response);
-        
-        // 只需要确认status是200就可以正常往下走
-        if (response.ok) {
-            console.log('角色生成接口调用成功，状态码:', response.status);
-            return; // 不需要返回值
-        } else {
-            console.error('角色生成接口调用失败，状态码:', response.status);
-            throw new Error(`角色生成接口调用失败，状态码: ${response.status}`);
-        }
-      } catch (error) {
-        console.error('角色生成失败:', error);
-        throw error;
-      }
-    }
     
-    async function generateStorybook(emotionId) {
-      try {
-        const response = await fetch('https://api.coze.cn/v1/workflow/stream_run', {
-          method: 'POST',
-          headers: {
-            'Authorization': 'Bearer ' + (localStorage.getItem('teen_magic_key') || 'cztei_qgITWeHalOl38ijYAtrpiTvAmbhEUxizqarLFusNrBVLQ37d9jfw4pMHcYWoYEkHZ'),
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            workflow_id: '7574405562458423302',
-            parameters: {
-              task_id: emotionId
-            }
-          })
-        });
-        
-        // 打印完整的响应
-        console.log('绘本生成接口响应:', response);
-        
-        const rawData = await response.text();
-        console.log('绘本生成接口返回文本:', rawData);
-        
-        try {
-            // 1. 按 "id: " 分割事件（区分 PING 和 Message）
-            const events = rawData.split(/(?=id: )/).filter(item => item.trim());
-            console.log('分割后的事件数量:', events.length);
-            
-            // 2. 过滤出 Message 事件（有效数据在这）
-            const messageEvent = events.find(event => event.includes('event: Message'));
-            if (!messageEvent) {
-                console.error("未找到 Message 事件，无有效数据");
-                return { pages: [], otherData: null };
-            }
-            
-            // 3. 提取 Message 事件中的 data 字段内容
-            const dataMatch = messageEvent.match(/data: ({.*?})(?=\n\n|$)/s);
-            if (!dataMatch) {
-                console.error("未找到 data 字段");
-                return { pages: [], otherData: null };
-            }
-            
-            // 4. 解析多层 JSON（data → content）
-            const dataObj = JSON.parse(dataMatch[1]); // 第一层：data 对应的 JSON
-            console.log('解析第一层data:', dataObj);
-            
-            const contentObj = JSON.parse(dataObj.content); // 第二层：content 对应的 JSON
-            console.log('解析第二层content:', contentObj);
-            
-            // 5. 提取 storyboard_list 和 other_list
-            const storyboardList = contentObj.storyboard_list || []; // 提取 storyboard_list
-            console.log('提取到的storyboard_list:', storyboardList);
-            
-            const otherList = contentObj.other_list || []; // 提取 other_list
-            console.log('提取到的other_list:', otherList);
-            
-            // 6. 构建绘本页面数据
-            const pages = storyboardList.map((item, index) => {
-                return {
-                    image: item.storyboard_first_frame_img?.[0] || '', // 页面图片
-                    text: item.text || '', // 页面文字内容
-                    index: index // 页面索引
-                };
-            }).filter(page => page.image); // 过滤没有图片的页面
-            
-            console.log("构建的绘本页面数据：", pages);
-            
-            // 7. 提取 other_list 中的关键信息
-            let otherData = null;
-            if (otherList.length > 0) {
-                const firstItem = otherList[0];
-                otherData = {
-                    coverImage: getImageUrlFromData(firstItem.frame_img), // 封面图
-                    emotionTips: firstItem.story_emotion_msg || '', // 绘本页结束后的情绪小贴士文案
-                    interactionContent: firstItem.hudong_frame_content || '', // 互动页的文案
-                    interactionImage: getImageUrlFromData(firstItem.hudong_frame_img), // 互动页的插图
-                    interactionOptions: JSON.parse(firstItem.hudong_options || '[]'), // 互动页的按钮选项
-                    resultContent: firstItem.result_content || '', // 结果页的文案
-                    resultImage: getImageUrlFromData(firstItem.result_frame_img), // 结果页的插图
-                    resultEmotionTips: firstItem.result_emotion_msg || '' // 结果页的情绪小贴士文案
-                };
-            }
-            
-            console.log("提取的otherData信息：", otherData);
-            
-            // 最终结果：返回页面数据和其他信息
-            return { pages: pages, otherData: otherData };
-        } catch (error) {
-            console.error('处理绘本生成接口响应时出错:', error);
-            return { pages: [], otherData: null, error: error.message };
-        }
-      } catch (error) {
-        console.error('绘本生成失败:', error);
-        throw error;
-      }
-    }
+
+    
+
     
     // 查询绘本列表
     async function fetchStoriesList() {
@@ -1127,82 +736,20 @@
         
         console.log('开始查询绘本列表...');
         
-        const response = await fetch('https://api.coze.cn/v1/workflow/stream_run', {
-          method: 'POST',
-          headers: {
-            'Authorization': 'Bearer ' + (localStorage.getItem('teen_magic_key') || 'cztei_qgITWeHalOl38ijYAtrpiTvAmbhEUxizqarLFusNrBVLQ37d9jfw4pMHcYWoYEkHZ'),
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            workflow_id: '7574848546776760358',
-            parameters: {}
-          })
-        });
+        // 使用API服务层获取绘本列表
+        const result = await window.apiService.getStoryList();
+        console.log('绘本列表查询结果:', result);
         
-        // 首先检查响应状态
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
+        if (!result.success) {
+          throw new Error(result.error || '获取绘本列表失败');
         }
         
-        // 读取响应文本
-        const rawData = await response.text();
-        console.log('原始响应文本:', rawData);
+        // 直接使用API服务返回的数据
+        const { data } = result;
         
-        // 按照SSE格式解析响应
-        try {
-          // 1. 按 "id: " 分割事件（区分 PING 和 Message）
-          const events = rawData.split(/(?=id: )/).filter(item => item.trim());
-          console.log('分割后的事件数量:', events.length);
-          
-          // 2. 过滤出 Message 事件（有效数据在这）
-          const messageEvent = events.find(event => event.includes('event: Message'));
-          if (!messageEvent) {
-              console.error("未找到 Message 事件，无有效数据");
-              throw new Error("未找到 Message 事件，无有效数据");
-          }
-          
-          // 3. 提取 Message 事件中的 data 字段内容
-          const dataMatch = messageEvent.match(/data: ({.*?})(?=\n\n|$)/s);
-          if (!dataMatch) {
-              console.error("未找到 data 字段");
-              throw new Error("未找到 data 字段");
-          }
-          
-          // 4. 解析多层 JSON（data → content）
-          const dataObj = JSON.parse(dataMatch[1]); // 第一层：data 对应的 JSON
-          console.log('解析第一层data:', dataObj);
-          
-          const contentObj = JSON.parse(dataObj.content); // 第二层：content 对应的 JSON
-          console.log('解析第二层content:', contentObj);
-          
-          // 5. 提取 story_list
-          if (contentObj && contentObj.story_list) {
-            const stories = contentObj.story_list;
-            console.log('提取到的绘本列表:', stories);
-            
-            // 直接使用提取到的故事列表
-            if (stories.length > 0) {
-              // 渲染绘本列表
-              renderStoriesList(stories);
-            } else {
-              // 显示空状态
-              document.getElementById('stories-list').classList.add('hidden');
-              document.getElementById('stories-loading').classList.add('hidden');
-              document.getElementById('stories-empty').classList.remove('hidden');
-            }
-            return; // 提前返回，因为已经处理了故事列表
-          } else {
-            console.error('绘本列表数据格式不正确，未找到story_list字段');
-            throw new Error('绘本列表数据格式不正确，未找到story_list字段');
-          }
-        } catch (e) {
-          console.error('解析SSE响应失败:', e);
-          throw e;
-        }
-        
-        // 检查响应数据
-        if (data && data.data && data.data.output && data.data.output.story_list) {
-          const stories = data.data.output.story_list;
+        if (data && data.story_list) {
+          const stories = data.story_list;
+          console.log('提取到的绘本列表:', stories);
           
           if (stories.length > 0) {
             // 渲染绘本列表
@@ -1326,16 +873,25 @@
       showSection(storybookSection);
     }
     
-    // 查看绘本按钮点击事件
-    document.getElementById('view-stories-btn').addEventListener('click', () => {
-      showSection(document.getElementById('stories-list-section'));
-      fetchStoriesList();
-    });
+    // 查看绘本按钮点击事件 - 安全实现
+    const viewStoriesBtn = document.getElementById('view-stories-btn');
+    const storiesListSection = document.getElementById('stories-list-section');
+    if (viewStoriesBtn && storiesListSection) {
+      viewStoriesBtn.addEventListener('click', () => {
+        showSection(storiesListSection);
+        fetchStoriesList();
+      });
+    }
     
-    // 返回首页按钮点击事件
-    document.getElementById('back-to-home-btn').addEventListener('click', () => {
-      showSection(document.getElementById('input-section'));
-    });
+    // 返回首页按钮点击事件 - 安全实现
+    // 使用不同的变量名避免重复声明
+    const mainBackToHomeBtn = document.getElementById('back-to-home-btn');
+    const inputSection = document.getElementById('input-section');
+    if (mainBackToHomeBtn && inputSection) {
+      mainBackToHomeBtn.addEventListener('click', () => {
+        showSection(inputSection);
+      });
+    }
   </script>
 
   <!-- 魔法钥匙模态框 -->
@@ -1360,32 +916,49 @@
   </div>
 
   <script>
-  // 魔法钥匙功能
-  document.getElementById('magic-key-btn').addEventListener('click', function() {
-    document.getElementById('magic-key-modal').classList.remove('hidden');
-  });
+  // 魔法钥匙按钮 - 安全实现
+  const magicKeyBtn = document.getElementById('magic-key-btn');
+  // 使用之前声明的magicKeyModal变量
+  if (magicKeyBtn && magicKeyModal) {
+    magicKeyBtn.addEventListener('click', function() {
+      magicKeyModal.classList.remove('hidden');
+    });
+  }
 
-  document.getElementById('close-magic-key-modal').addEventListener('click', function() {
-    document.getElementById('magic-key-modal').classList.add('hidden');
-  });
+  // 安全地添加事件监听器
+  const closeMagicKeyModalBtn = document.getElementById('close-magic-key-modal');
+  const saveMagicKeyBtn = document.getElementById('save-magic-key');
+  const magicKeyModal = document.getElementById('magic-key-modal');
+  const magicKeyInput = document.getElementById('magic-key-input');
 
-  document.getElementById('save-magic-key').addEventListener('click', function() {
-    const magicKey = document.getElementById('magic-key-input').value.trim();
-    if (magicKey) {
-      localStorage.setItem('teen_magic_key', magicKey);
-      alert('魔法钥匙已保存！');
-      document.getElementById('magic-key-modal').classList.add('hidden');
-    } else {
-      alert('请输入魔法钥匙！');
-    }
-  });
+  if (closeMagicKeyModalBtn && magicKeyModal) {
+    closeMagicKeyModalBtn.addEventListener('click', function() {
+      magicKeyModal.classList.add('hidden');
+    });
+  }
+
+  if (saveMagicKeyBtn && magicKeyInput && magicKeyModal) {
+    saveMagicKeyBtn.addEventListener('click', function() {
+      const magicKey = magicKeyInput.value.trim();
+      if (magicKey) {
+        localStorage.setItem('teen_magic_key', magicKey);
+        alert('魔法钥匙已保存！');
+        magicKeyModal.classList.add('hidden');
+      } else {
+        alert('请输入魔法钥匙！');
+      }
+    });
+  }
 
   // 点击模态框外部关闭
-  document.getElementById('magic-key-modal').addEventListener('click', function(e) {
-    if (e.target === this) {
-      this.classList.add('hidden');
-    }
-  });
+  if (magicKeyModal) {
+    magicKeyModal.addEventListener('click', function(e) {
+      if (e.target === this) {
+        this.classList.add('hidden');
+      }
+    });
+  }
+  }
   </script>
 </body>
 </html>
