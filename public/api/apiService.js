@@ -20,9 +20,7 @@ const parseStreamResponse = (rawData) => {
     }
     
     // 提取 Message 事件中的 data 字段内容
-    const dataMatch = messageEvent.match(/data: ({.*?})(?=
-
-|$)/s);
+    const dataMatch = messageEvent.match(/data: ({.*?})(?=\n\n|$)/s);
     if (!dataMatch) {
       console.error("未找到 data 字段");
       return null;
@@ -123,6 +121,62 @@ async function generateCharacters(params) {
         success: false,
         error: (error && error.message) || '角色生成失败'
       };
+  }
+}
+
+// 综合生成绘本接口 - 依次调用情绪分析、角色生成和绘本生成
+async function generateFullStorybook(params) {
+  try {
+    // 第一步：调用情绪分析接口
+    console.log('开始情绪分析...');
+    const emotionResponse = await analyzeEmotion(params);
+    
+    if (!emotionResponse.success) {
+      console.error('情绪分析失败:', emotionResponse.error);
+      return {
+        success: false,
+        error: '情绪分析失败: ' + emotionResponse.error
+      };
+    }
+    
+    const emotionId = emotionResponse.data;
+    console.log('情绪分析成功，获取到情绪ID:', emotionId);
+    
+    // 第二步：调用角色生成接口
+    console.log('开始角色生成...');
+    const characterResponse = await generateCharacters({ emotionId: emotionId });
+    
+    if (!characterResponse.success) {
+      console.error('角色生成失败:', characterResponse.error);
+      return {
+        success: false,
+        error: '角色生成失败: ' + characterResponse.error
+      };
+    }
+    
+    console.log('角色生成成功');
+    
+    // 第三步：调用绘本生成接口
+    console.log('开始绘本生成...');
+    const storybookResponse = await generateStorybook({ emotionId: emotionId });
+    
+    if (!storybookResponse.success) {
+      console.error('绘本生成失败:', storybookResponse.error);
+      return {
+        success: false,
+        error: '绘本生成失败: ' + storybookResponse.error
+      };
+    }
+    
+    console.log('绘本生成成功');
+    return storybookResponse;
+    
+  } catch (error) {
+    console.error('综合生成绘本过程中发生错误:', error);
+    return {
+      success: false,
+      error: (error && error.message) || '综合生成绘本失败'
+    };
   }
 }
 
@@ -230,7 +284,8 @@ const apiService = {
   analyzeEmotion,
   generateCharacters,
   generateStorybook,
-  getStoryList
+  getStoryList,
+  generateFullStorybook
 };
 
 // 全局变量暴露

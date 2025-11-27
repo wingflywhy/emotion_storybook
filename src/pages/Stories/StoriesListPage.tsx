@@ -8,6 +8,9 @@ interface StoryBook {
   coverImage: string;
   createdAt: string;
   emotion: string;
+  first_frame_img?: any;
+  other_list?: any;
+  storyboard_list?: any;
 }
 
 const StoriesListPage: React.FC = () => {
@@ -56,8 +59,10 @@ const StoriesListPage: React.FC = () => {
     }, 1500);
   }, []);
 
-  const handleViewStory = (storyId: string) => {
-    navigate(`/storybook?id=${storyId}`);
+  const handleViewStory = (story: StoryBook) => {
+    // 保存完整的绘本信息到localStorage
+    localStorage.setItem('currentStoryBook', JSON.stringify(story));
+    navigate(`/storybook?id=${story.id}`);
   };
 
   const formatDate = (dateString: string) => {
@@ -89,11 +94,11 @@ const StoriesListPage: React.FC = () => {
             </div>
           ) : (
             <div id="stories-list" className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
-              {stories.map((story) => (
+              {stories.map((story, index) => (
                 <div 
-                  key={story.id}
+                  key={`${story.id}-${index}`}
                   className="story-card bg-white bg-opacity-5 rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 cursor-pointer transform hover:-translate-y-1 transition-transform"
-                  onClick={() => handleViewStory(story.id)}
+                  onClick={() => handleViewStory(story)}
                 >
                   <div className="relative overflow-hidden" style={{ paddingBottom: '140%' }}>
                     <img 
